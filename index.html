@@ -103,9 +103,15 @@
         background: linear-gradient(135deg, rgba(255,107,107,.15), rgba(78,205,196,.15)), #fff;
         border-radius: var(--radius-md);
         overflow: hidden;
-        display: grid; place-items: center;
+        display: grid; 
+        place-items: center;
       }
-      .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .hero-media img { 
+        width: 100%; 
+        height: 100%; 
+        object-fit: cover; 
+        display: block; 
+      }
       .hero-placeholder { color: rgba(0,0,0,.5); font-weight: 600; }
 
       .hero-content h1 {
@@ -150,9 +156,20 @@
       }
       .about-card h3 { margin: 0 0 .25rem 0; }
       .about-card .dog-photo {
-        width: 100%; aspect-ratio: 4/3; border-radius: var(--radius-md);
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius-md);
+        display: block;
+        margin-bottom: .75rem;
+      }
+      .about-card .dog-photo.placeholder {
+        aspect-ratio: 4 / 3;
         background: linear-gradient(135deg, rgba(255,217,61,.25), rgba(78,205,196,.15)), #fff;
-        overflow: hidden; display: grid; place-items: center; color: rgba(0,0,0,.55); font-weight: 600; margin-bottom: .75rem;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        color: rgba(0,0,0,.55);
+        font-weight: 600;
       }
       .about-intro { margin-bottom: 1rem; }
 
@@ -208,7 +225,6 @@
       <section id="hero" class="container" aria-label="Hero">
         <div class="hero-card">
           <div class="hero-media" aria-label="Featured dog photo placeholder">
-            <!-- Replace with: <img src="your-photo.jpg" alt="Aesir and Astra the Norwegian Elkhounds" /> -->
             <span class="hero-placeholder">Add your hero photo here</span>
           </div>
           <div class="hero-content">
@@ -230,20 +246,18 @@
 
       <!-- ABOUT -->
       <section id="about" class="container" aria-label="About the dogs">
-        <p class="about-intro">We post hikes, training clips, goofy moments, and the everyday joy of life with two Norwegian Elkhounds. Replace the text below with your own bios and photos.</p>
+        <p class="about-intro">We post hikes, training clips, goofy moments, and the everyday joy of life with two Norwegian Elkhounds.</p>
         <div class="about-grid">
           <article class="about-card" aria-labelledby="aesir-title">
-            <div class="dog-photo" aria-label="Aesir photo placeholder">Add Aesir photo</div>
-            <!-- Replace with: <img class="dog-photo" src="aesir.jpg" alt="Aesir the Norwegian Elkhound" /> -->
+            <div class="dog-photo placeholder" aria-label="Aesir photo placeholder">Add Aesir photo</div>
             <h3 id="aesir-title">Aesir</h3>
-            <p>Placeholder bio: Aesir is the dignified big sibling. Loves forest trails, squeaky toys, and long naps after zoomies.</p>
+            <p>Aesir is the dignified big sibling. Loves forest trails, squeaky toys, and long naps after zoomies.</p>
             <span class="badge">#TeamAesir</span>
           </article>
           <article class="about-card" aria-labelledby="astra-title">
-            <div class="dog-photo" aria-label="Astra photo placeholder">Add Astra photo</div>
-            <!-- Replace with: <img class="dog-photo" src="astra.jpg" alt="Astra the Norwegian Elkhound" /> -->
+            <div class="dog-photo placeholder" aria-label="Astra photo placeholder">Add Astra photo</div>
             <h3 id="astra-title">Astra</h3>
-            <p>Placeholder bio: Astra is the playful whirlwind. Treat connoisseur, puddle jumper, and professional cuddle bug.</p>
+            <p>Astra is the playful whirlwind. Treat connoisseur, puddle jumper, and professional cuddle bug.</p>
             <span class="badge">#TeamAstra</span>
           </article>
         </div>
