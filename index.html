@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aesir & Astra — Elkhounds</title>
+    <meta name="description" content="Follow Aesir & Astra, two playful Norwegian Elkhounds. Dogs, adventures, and smiles!" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --color-primary: #FF6B6B;   /* watermelon */
+        --color-secondary: #4ECDC4; /* mint */
+        --color-accent: #FFD93D;    /* sunny yellow */
+        --color-text: #1F2937;      /* dark slate */
+        --color-bg: #FFF8F0;        /* light cream */
+        --radius-lg: 18px;
+        --radius-md: 12px;
+        --radius-sm: 8px;
+        --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+        --shadow-md: 0 8px 16px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.06);
+        --shadow-lg: 0 20px 40px rgba(0,0,0,.12), 0 8px 16px rgba(0,0,0,.06);
+      }
+
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        color: var(--color-text);
+        background: var(--color-bg);
+        line-height: 1.6;
+      }
+
+      /* Layout helpers */
+      .container {
+        width: min(100% - 2rem, 1100px);
+        margin-inline: auto;
+      }
+
+      header.site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 248, 240, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        transition: box-shadow .2s ease;
+      }
+      header.site-header.scrolled { box-shadow: var(--shadow-sm); }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: .6rem;
+        text-decoration: none;
+        color: var(--color-text);
+      }
+      .brand-logo {
+        width: 36px; height: 36px;
+        display: grid; place-items: center;
+        background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+        color: #fff; font-weight: 700;
+        border-radius: 10px;
+        box-shadow: var(--shadow-sm);
+      }
+      .brand-name { font-weight: 700; font-size: clamp(1rem, 1.8vw, 1.25rem); }
+
+      .nav { display: flex; gap: .75rem; }
+      .nav a {
+        text-decoration: none;
+        color: var(--color-text);
+        padding: .5rem .75rem;
+        border-radius: var(--radius-sm);
+      }
+      .nav a:hover, .nav a:focus { background: rgba(0,0,0,0.04); outline: none; }
+
+      /* Hero */
+      #hero {
+        padding: clamp(2rem, 6vw, 4rem) 0;
+      }
+      .hero-card {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        background: #fff;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        padding: clamp(1rem, 4vw, 2rem);
+      }
+      @media (min-width: 860px) {
+        .hero-card { grid-template-columns: 1.1fr 1fr; align-items: center; }
+      }
+      .hero-media {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        background: linear-gradient(135deg, rgba(255,107,107,.15), rgba(78,205,196,.15)), #fff;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        display: grid; place-items: center;
+      }
+      .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .hero-placeholder { color: rgba(0,0,0,.5); font-weight: 600; }
+
+      .hero-content h1 {
+        font-size: clamp(1.75rem, 4vw, 2.75rem);
+        line-height: 1.2;
+        margin: 0 0 .5rem 0;
+      }
+      .tagline { font-size: clamp(1rem, 2vw, 1.125rem); margin: 0 0 1rem 0; color: rgba(0,0,0,.75); }
+      .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+      .btn {
+        appearance: none; border: none; cursor: pointer;
+        display: inline-flex; align-items: center; gap: .5rem;
+        padding: .75rem 1rem; font-weight: 600; text-decoration: none;
+        border-radius: var(--radius-md);
+        transition: transform .05s ease, box-shadow .2s ease, background .2s ease;
+        box-shadow: var(--shadow-sm);
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-primary { background: var(--color-primary); color: #fff; }
+      .btn-primary:hover, .btn-primary:focus { box-shadow: var(--shadow-md); outline: none; }
+      .btn-secondary { background: var(--color-secondary); color: #063b37; }
+      .btn-secondary:hover, .btn-secondary:focus { box-shadow: var(--shadow-md); outline: none; }
+
+      .icon { width: 20px; height: 20px; display: inline-block; }
+
+      /* About */
+      #about { padding: clamp(2rem, 6vw, 4rem) 0; }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      @media (min-width: 800px) {
+        .about-grid { grid-template-columns: 1fr 1fr; }
+      }
+      .about-card {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        padding: 1.25rem;
+      }
+      .about-card h3 { margin: 0 0 .25rem 0; }
+      .about-card .dog-photo {
+        width: 100%; aspect-ratio: 4/3; border-radius: var(--radius-md);
+        background: linear-gradient(135deg, rgba(255,217,61,.25), rgba(78,205,196,.15)), #fff;
+        overflow: hidden; display: grid; place-items: center; color: rgba(0,0,0,.55); font-weight: 600; margin-bottom: .75rem;
+      }
+      .about-intro { margin-bottom: 1rem; }
+
+      /* Social section */
+      #social { padding: clamp(2rem, 6vw, 4rem) 0; }
+      .social-card {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        padding: 1.25rem;
+      }
+      .social-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+      /* Badges */
+      .badge {
+        display: inline-block;
+        padding: .25rem .5rem;
+        background: #fff;
+        border: 2px dashed var(--color-accent);
+        border-radius: 999px;
+        font-size: .85rem;
+      }
+
+      footer {
+        padding: 2rem 0 3rem;
+        text-align: center;
+        color: rgba(0,0,0,.65);
+      }
+      a.skip-link {
+        position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+      }
+      a.skip-link:focus { left: 1rem; top: 1rem; width: auto; height: auto; padding: .5rem .75rem; background: #fff; box-shadow: var(--shadow-md); border-radius: var(--radius-sm); }
+    </style>
+  </head>
+  <body>
+    <a href="#hero" class="skip-link">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Home">
+          <span class="brand-logo" aria-hidden="true">AA</span>
+          <span class="brand-name">Aesir & Astra</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#social">Social</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="hero" class="container" aria-label="Hero">
+        <div class="hero-card">
+          <div class="hero-media" aria-label="Featured dog photo placeholder">
+            <!-- Replace with: <img src="your-photo.jpg" alt="Aesir and Astra the Norwegian Elkhounds" /> -->
+            <span class="hero-placeholder">Add your hero photo here</span>
+          </div>
+          <div class="hero-content">
+            <h1>Aesir & Astra — Norwegian Elkhounds</h1>
+            <p class="tagline">Two fluffballs sharing adventures, tricks, and daily derp faces. Join the pack!</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://www.tiktok.com/@aesirandastra?_t=ZN-8visbBxZCMQ&_r=1" target="_blank" rel="noopener noreferrer" aria-label="Visit TikTok profile">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 8.1c1.3 1 2.9 1.6 4.6 1.6V13c-1.9.1-3.7-.6-5-1.8v5.6c0 3.7-3 6.7-6.7 6.7S2.2 20.5 2.2 16.8s3-6.7 6.7-6.7c.4 0 .7 0 1.1.1v3.6c-.3-.1-.7-.2-1.1-.2-2 0-3.6 1.6-3.6 3.6 0 2 1.6 3.6 3.6 3.6s3.6-1.6 3.6-3.6V2h3c.1 2 1.3 3.9 3.1 5.1Z"/></svg>
+                TikTok
+              </a>
+              <a class="btn btn-secondary" href="https://www.instagram.com/aesir_and_astra_the_elkhounds?igsh=ZHdlbGhlc2dzZnky&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram profile">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5Zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5Zm5.75-2.75a1 1 0 1 1-1.5 1.3 1 1 0 0 1 1.5-1.3Z"/></svg>
+                Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="container" aria-label="About the dogs">
+        <p class="about-intro">We post hikes, training clips, goofy moments, and the everyday joy of life with two Norwegian Elkhounds. Replace the text below with your own bios and photos.</p>
+        <div class="about-grid">
+          <article class="about-card" aria-labelledby="aesir-title">
+            <div class="dog-photo" aria-label="Aesir photo placeholder">Add Aesir photo</div>
+            <!-- Replace with: <img class="dog-photo" src="aesir.jpg" alt="Aesir the Norwegian Elkhound" /> -->
+            <h3 id="aesir-title">Aesir</h3>
+            <p>Placeholder bio: Aesir is the dignified big sibling. Loves forest trails, squeaky toys, and long naps after zoomies.</p>
+            <span class="badge">#TeamAesir</span>
+          </article>
+          <article class="about-card" aria-labelledby="astra-title">
+            <div class="dog-photo" aria-label="Astra photo placeholder">Add Astra photo</div>
+            <!-- Replace with: <img class="dog-photo" src="astra.jpg" alt="Astra the Norwegian Elkhound" /> -->
+            <h3 id="astra-title">Astra</h3>
+            <p>Placeholder bio: Astra is the playful whirlwind. Treat connoisseur, puddle jumper, and professional cuddle bug.</p>
+            <span class="badge">#TeamAstra</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- SOCIAL -->
+      <section id="social" class="container" aria-label="Follow us">
+        <div class="social-card">
+          <h2>Follow our adventures</h2>
+          <p>Tap a button to see the latest posts, tricks, and bloopers.</p>
+          <div class="social-row">
+            <a class="btn btn-primary" href="https://www.tiktok.com/@aesirandastra?_t=ZN-8visbBxZCMQ&_r=1" target="_blank" rel="noopener noreferrer" aria-label="Visit TikTok profile">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 8.1c1.3 1 2.9 1.6 4.6 1.6V13c-1.9.1-3.7-.6-5-1.8v5.6c0 3.7-3 6.7-6.7 6.7S2.2 20.5 2.2 16.8s3-6.7 6.7-6.7c.4 0 .7 0 1.1.1v3.6c-.3-.1-.7-.2-1.1-.2-2 0-3.6 1.6-3.6 3.6 0 2 1.6 3.6 3.6 3.6s3.6-1.6 3.6-3.6V2h3c.1 2 1.3 3.9 3.1 5.1Z"/></svg>
+              TikTok
+            </a>
+            <a class="btn btn-secondary" href="https://www.instagram.com/aesir_and_astra_the_elkhounds?igsh=ZHdlbGhlc2dzZnky&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram profile">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A5.5 5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5Zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5Zm5.75-2.75a1 1 0 1 1-1.5 1.3 1 1 0 0 1 1.5-1.3Z"/></svg>
+              Instagram
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      <small>© <span id="year"></span> Aesir & Astra • Replace with your own footer note</small>
+    </footer>
+
+    <script>
+      // Smooth focus style for keyboard users only
+      (function() {
+        function handleFirstTab(e){
+          if (e.key === 'Tab') {
+            document.documentElement.classList.add('user-is-tabbing');
+            window.removeEventListener('keydown', handleFirstTab);
+          }
+        }
+        window.addEventListener('keydown', handleFirstTab);
+      })();
+
+      // Sticky header shadow on scroll
+      (function() {
+        var header = document.querySelector('.site-header');
+        var last = 0;
+        window.addEventListener('scroll', function(){
+          var y = window.scrollY || window.pageYOffset;
+          if (y > 8 && last <= 8) header.classList.add('scrolled');
+          else if (y <= 8 && last > 8) header.classList.remove('scrolled');
+          last = y;
+        });
+      })();
+
+      // Current year in footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+  </html>
+
+
