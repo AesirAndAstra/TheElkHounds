@@ -28,7 +28,7 @@
         margin: 0;
         font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
         color: var(--color-text);
-        background: var(--color-bg);
+        background: var(--color-bg) url('astraandaesirImages/Background.png') center center / cover no-repeat fixed;
         line-height: 1.6;
       }
 
@@ -88,10 +88,13 @@
         display: grid;
         grid-template-columns: 1fr;
         gap: 1.25rem;
-        background: #fff;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         border-radius: var(--radius-lg);
         box-shadow: var(--shadow-lg);
         padding: clamp(1rem, 4vw, 2rem);
+        border: 1px solid rgba(255, 255, 255, 0.3);
       }
       @media (min-width: 860px) {
         .hero-card { grid-template-columns: 1.1fr 1fr; align-items: center; }
@@ -99,7 +102,7 @@
       .hero-media {
         position: relative;
         width: 100%;
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 2/ 3;
         background: linear-gradient(135deg, rgba(255,107,107,.15), rgba(78,205,196,.15)), #fff;
         border-radius: var(--radius-md);
         overflow: hidden;
@@ -149,15 +152,19 @@
         .about-grid { grid-template-columns: 1fr 1fr; }
       }
       .about-card {
-        background: #fff;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         border-radius: var(--radius-lg);
         box-shadow: var(--shadow-md);
         padding: 1.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.3);
       }
       .about-card h3 { margin: 0 0 .25rem 0; }
       .about-card .dog-photo {
         width: 100%;
-        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
         border-radius: var(--radius-md);
         display: block;
         margin-bottom: .75rem;
@@ -171,15 +178,271 @@
         color: rgba(0,0,0,.55);
         font-weight: 600;
       }
-      .about-intro { margin-bottom: 1rem; }
+      .about-intro {
+        margin-bottom: 1rem;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: var(--radius-md);
+        padding: 1rem 1.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Gallery section */
+      #gallery { padding: clamp(2rem, 6vw, 4rem) 0; }
+      .gallery-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        padding: 1.25rem;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .gallery-card h2 { margin: 0 0 1rem 0; }
+      .carousel-container {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: url('astraandaesirImages/CarouselBackground.png') center center / cover no-repeat,
+                    linear-gradient(135deg, rgba(255,107,107,.1), rgba(78,205,196,.1));
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      .carousel-container:hover {
+        transform: scale(1.02);
+      }
+      .carousel-track {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.5s ease-in-out;
+      }
+      .carousel-slide {
+        flex: 0 0 100%;
+        box-sizing: border-box;
+        min-width: 100%;
+        height: 100%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+      .carousel-slide img {
+        max-width: 90%;
+        max-height: 90%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+      .carousel-controls {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 1rem;
+        pointer-events: none;
+      }
+      .carousel-btn {
+        appearance: none;
+        border: none;
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--color-text);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-md);
+        transition: background 0.2s ease, transform 0.05s ease;
+        pointer-events: all;
+        z-index: 10;
+      }
+      .carousel-btn:hover, .carousel-btn:focus {
+        background: #fff;
+        box-shadow: var(--shadow-lg);
+        outline: none;
+      }
+      .carousel-btn:active { transform: translateY(1px) scale(0.95); }
+      .carousel-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+      .carousel-dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+      .carousel-dot {
+        appearance: none;
+        border: none;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        padding: 0;
+        transition: background 0.2s ease, transform 0.2s ease;
+      }
+      .carousel-dot:hover, .carousel-dot:focus {
+        background: rgba(0, 0, 0, 0.4);
+        transform: scale(1.2);
+        outline: none;
+      }
+      .carousel-dot.active {
+        background: var(--color-primary);
+        transform: scale(1.3);
+      }
+
+      /* Modal/Lightbox */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(8px);
+        z-index: 1000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .modal-overlay.active {
+        display: flex;
+        opacity: 1;
+      }
+      .modal-carousel-container {
+        position: relative;
+        width: min(90vw, 1200px);
+        max-height: 90vh;
+        aspect-ratio: 4 / 3;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: url('astraandaesirImages/CarouselBackground.png') center center / cover no-repeat;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        transform: scale(0.9);
+        transition: transform 0.3s ease;
+      }
+      .modal-overlay.active .modal-carousel-container {
+        transform: scale(1);
+      }
+      .modal-carousel-track {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.5s ease-in-out;
+      }
+      .modal-carousel-slide {
+        flex: 0 0 100%;
+        box-sizing: border-box;
+        min-width: 100%;
+        height: 100%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+      .modal-carousel-slide img {
+        max-width: 85%;
+        max-height: 85%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+      .modal-close-btn {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 44px;
+        height: 44px;
+        border: none;
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--color-text);
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-md);
+        z-index: 1001;
+        transition: background 0.2s ease, transform 0.05s ease;
+      }
+      .modal-close-btn:hover, .modal-close-btn:focus {
+        background: #fff;
+        transform: scale(1.1);
+        outline: none;
+      }
+      .modal-close-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+      .modal-carousel-controls {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 1.5rem;
+        pointer-events: none;
+      }
+      .modal-carousel-btn {
+        appearance: none;
+        border: none;
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--color-text);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-lg);
+        transition: background 0.2s ease, transform 0.05s ease;
+        pointer-events: all;
+        z-index: 1001;
+      }
+      .modal-carousel-btn:hover, .modal-carousel-btn:focus {
+        background: #fff;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        transform: scale(1.1);
+        outline: none;
+      }
+      .modal-carousel-btn:active { transform: translateY(1px) scale(1.05); }
+      .modal-carousel-btn svg {
+        width: 28px;
+        height: 28px;
+      }
 
       /* Social section */
       #social { padding: clamp(2rem, 6vw, 4rem) 0; }
       .social-card {
-        background: #fff;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         border-radius: var(--radius-lg);
         box-shadow: var(--shadow-lg);
         padding: 1.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.3);
       }
       .social-row { display: flex; flex-wrap: wrap; gap: .75rem; }
 
@@ -215,6 +478,7 @@
         <nav class="nav" aria-label="Primary">
           <a href="#hero">Home</a>
           <a href="#about">About</a>
+          <a href="#gallery">Gallery</a>
           <a href="#social">Social</a>
         </nav>
       </div>
@@ -225,7 +489,7 @@
       <section id="hero" class="container" aria-label="Hero">
         <div class="hero-card">
           <div class="hero-media" aria-label="Featured photo of Aesir and Astra">
-            <img src="AsirAndAstra.png" alt="Aesir and Astra the Norwegian Elkhounds" />
+            <img src="first.jpg" alt="Aesir and Astra the Norwegian Elkhounds" />
           </div>
           <div class="hero-content">
             <h1>Aesir & Astra — Norwegian Elkhounds</h1>
@@ -249,17 +513,44 @@
         <p class="about-intro">We post hikes, training clips, goofy moments, and the everyday joy of life with two Norwegian Elkhounds.</p>
         <div class="about-grid">
           <article class="about-card" aria-labelledby="aesir-title">
-            <img class="dog-photo" src="Asir.png" alt="Aesir the Norwegian Elkhound" />
+            <img class="dog-photo" src="second.jpg" alt="Aesir the Norwegian Elkhound" />
             <h3 id="aesir-title">Aesir</h3>
             <p>Aesir is the dignified big sibling. Loves forest trails, squeaky toys, and long naps after zoomies.</p>
             <span class="badge">#TeamAesir</span>
           </article>
           <article class="about-card" aria-labelledby="astra-title">
-            <img class="dog-photo" src="Astra.png" alt="Astra the Norwegian Elkhound" />
+            <img class="dog-photo" src="third.jpg" alt="Astra the Norwegian Elkhound" />
             <h3 id="astra-title">Astra</h3>
             <p>Astra is the playful whirlwind. Treat connoisseur, puddle jumper, and professional cuddle bug.</p>
             <span class="badge">#TeamAstra</span>
           </article>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery" class="container" aria-label="Photo gallery">
+        <div class="gallery-card">
+          <h2>Our Photo Gallery</h2>
+          <div class="carousel-container" role="region" aria-label="Photo carousel" tabindex="0">
+            <div class="carousel-track" id="carouselTrack">
+              <!-- Images will be inserted here by JavaScript -->
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-btn" id="prevBtn" aria-label="Previous image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M15 18l-6-6 6-6"/>
+                </svg>
+              </button>
+              <button class="carousel-btn" id="nextBtn" aria-label="Next image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18l6-6-6-6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Image indicators">
+            <!-- Dots will be inserted here by JavaScript -->
+          </div>
         </div>
       </section>
 
@@ -281,6 +572,32 @@
         </div>
       </section>
     </main>
+
+    <!-- Modal/Lightbox for Gallery -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <div class="modal-carousel-container">
+        <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close gallery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+        <div class="modal-carousel-track" id="modalCarouselTrack">
+          <!-- Images will be inserted here by JavaScript -->
+        </div>
+        <div class="modal-carousel-controls">
+          <button class="modal-carousel-btn" id="modalPrevBtn" aria-label="Previous image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <button class="modal-carousel-btn" id="modalNextBtn" aria-label="Next image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <footer class="container">
       <small>© <span id="year"></span> Aesir & Astra • </small>
@@ -312,6 +629,324 @@
 
       // Current year in footer
       document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Carousel gallery
+      (function() {
+        var galleryImages = [
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.16_c5f077be.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.17_4c1dd765.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.17_5dd74882.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.17_a43da01e.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.17_c241a62e.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.17_ece5d1d8.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.18_0657b4b2.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.18_0a4c49cc.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.18_1a57f11a.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.18_1fac4bee.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.18_210ae3c8.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.18_31ec1f46.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.18_55e8c03c.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.18_5c31cc8e.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.18_692abe21.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.18_d34ce4c1.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.19_5215e465.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.19_5b35fced.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.19_6adff03a.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.19_abf527b1.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.19_c13e99c7.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.19_c65748c3.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.19_c945326e.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.19_fce75d36.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.20_0d2bfb71.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.20_115ebddc.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.20_1c926873.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.20_62d0f050.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.20_654c2677.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.20_78618005.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.20_813f4a33.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.20_9159b909.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.20_e63b8cbd.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.08.20_f1526094.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.14.55_4a91484e.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.14.57_fc26aaa4.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.14.58_64ff9d96.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.15.00_06d14144.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.15.01_5e877d61.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.15.01_f9e7288d.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.15.02_5de0b67a.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.15.03_e74be27c.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.15.04_73ba54bc.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.15.05_0bf92f55.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.15.05_254c7efe.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.15.06_5e972c1c.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.17.53_9df49189.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.17.54_01b79715.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.17.54_0e01b4e5.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.17.54_6eabb9a1.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.17.54_9b119b5d.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.17.54_9f603f32.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.17.54_ab72e67e.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.17.54_ed916f57.jpg',
+          'astraandaesirImages/WhatsApp Image 2025-11-02 at 11.17.54_f030859f.jpg',
+          'astraandaesirImages/IMG-20251102-WA0064.jpg',
+          'astraandaesirImages/IMG-20251102-WA0065.jpg',
+          'astraandaesirImages/IMG-20251102-WA0066.jpg',
+          'astraandaesirImages/IMG-20251102-WA0067.jpg',
+          'astraandaesirImages/IMG-20251102-WA0068.jpg',
+          'astraandaesirImages/IMG-20251102-WA0069.jpg',
+          'astraandaesirImages/IMG-20251102-WA0070.jpg',
+          'astraandaesirImages/IMG-20251102-WA0071.jpg',
+          'astraandaesirImages/IMG-20251102-WA0072.jpg',
+          'astraandaesirImages/IMG-20251102-WA0073.jpg',
+          'astraandaesirImages/IMG-20251102-WA0074.jpg',
+          'astraandaesirImages/IMG-20251102-WA0075.jpg',
+          'astraandaesirImages/IMG-20251102-WA0076.jpg',
+          'astraandaesirImages/IMG-20251102-WA0077.jpg',
+          'astraandaesirImages/IMG-20251102-WA0078.jpg',
+          'astraandaesirImages/IMG-20251102-WA0079.jpg',
+          'astraandaesirImages/IMG-20251102-WA0080.jpg',
+          'astraandaesirImages/IMG-20251102-WA0081.jpg',
+          'astraandaesirImages/IMG-20251102-WA0082.jpg',
+          'astraandaesirImages/IMG-20251102-WA0083.jpg',
+          'astraandaesirImages/IMG-20251102-WA0084.jpg',
+          'astraandaesirImages/IMG-20251102-WA0085.jpg',
+          'astraandaesirImages/IMG-20251102-WA0086.jpg',
+          'astraandaesirImages/IMG-20251102-WA0087.jpg',
+          'astraandaesirImages/IMG-20251102-WA0088.jpg',
+          /*'astraandaesirImages/pic.jpg',
+          'astraandaesirImages/picturte.jpg',
+          'astraandaesirImages/picure.jpg'*/
+        ];
+
+        var track = document.getElementById('carouselTrack');
+        var dotsContainer = document.getElementById('carouselDots');
+        var prevBtn = document.getElementById('prevBtn');
+        var nextBtn = document.getElementById('nextBtn');
+        var currentIndex = 0;
+        var autoplayInterval;
+
+        // Create slides and dots
+        galleryImages.forEach(function(imgSrc, index) {
+          // Create slide
+          var slide = document.createElement('div');
+          slide.className = 'carousel-slide';
+          var img = document.createElement('img');
+          img.src = imgSrc;
+          img.alt = 'Aesir and Astra the Norwegian Elkhounds';
+          img.loading = 'lazy';
+          
+          // Add error handling for broken images
+          img.onerror = function() {
+            console.warn('Failed to load image: ' + imgSrc);
+            this.style.display = 'none';
+            // Optionally remove the slide from the array
+          };
+          
+          slide.appendChild(img);
+          track.appendChild(slide);
+
+          // Create dot
+          var dot = document.createElement('button');
+          dot.className = 'carousel-dot';
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-label', 'Go to image ' + (index + 1));
+          dot.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+          if (index === 0) dot.classList.add('active');
+          dot.addEventListener('click', function() {
+            goToSlide(index);
+          });
+          dotsContainer.appendChild(dot);
+        });
+
+        function updateCarousel() {
+          var translateX = -currentIndex * 100;
+          track.style.transform = 'translateX(' + translateX + '%)';
+
+          // Update dots
+          var dots = dotsContainer.querySelectorAll('.carousel-dot');
+          dots.forEach(function(dot, index) {
+            if (index === currentIndex) {
+              dot.classList.add('active');
+              dot.setAttribute('aria-selected', 'true');
+            } else {
+              dot.classList.remove('active');
+              dot.setAttribute('aria-selected', 'false');
+            }
+          });
+        }
+
+        function goToSlide(index) {
+          currentIndex = index;
+          if (currentIndex < 0) currentIndex = galleryImages.length - 1;
+          if (currentIndex >= galleryImages.length) currentIndex = 0;
+          updateCarousel();
+          resetAutoplay();
+        }
+
+        function nextSlide() {
+          currentIndex++;
+          if (currentIndex >= galleryImages.length) currentIndex = 0;
+          updateCarousel();
+          resetAutoplay();
+        }
+
+        function prevSlide() {
+          currentIndex--;
+          if (currentIndex < 0) currentIndex = galleryImages.length - 1;
+          updateCarousel();
+          resetAutoplay();
+        }
+
+        function startAutoplay() {
+          autoplayInterval = setInterval(nextSlide, 4000);
+        }
+
+        function resetAutoplay() {
+          clearInterval(autoplayInterval);
+          startAutoplay();
+        }
+
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+
+        // Pause autoplay on hover
+        var carouselContainer = document.querySelector('.carousel-container');
+        carouselContainer.addEventListener('mouseenter', function() {
+          clearInterval(autoplayInterval);
+        });
+        carouselContainer.addEventListener('mouseleave', startAutoplay);
+
+        // Keyboard navigation
+        carouselContainer.addEventListener('keydown', function(e) {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            prevSlide();
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            nextSlide();
+          }
+        });
+
+        // Modal/Lightbox functionality
+        var modalOverlay = document.getElementById('modalOverlay');
+        var modalCarouselTrack = document.getElementById('modalCarouselTrack');
+        var modalCloseBtn = document.getElementById('modalCloseBtn');
+        var modalPrevBtn = document.getElementById('modalPrevBtn');
+        var modalNextBtn = document.getElementById('modalNextBtn');
+        var modalCurrentIndex = 0;
+        var isModalOpen = false;
+
+        // Create modal slides
+        galleryImages.forEach(function(imgSrc) {
+          var modalSlide = document.createElement('div');
+          modalSlide.className = 'modal-carousel-slide';
+          var modalImg = document.createElement('img');
+          modalImg.src = imgSrc;
+          modalImg.alt = 'Aesir and Astra the Norwegian Elkhounds';
+          
+          // Add error handling for broken images
+          modalImg.onerror = function() {
+            console.warn('Failed to load modal image: ' + imgSrc);
+            this.style.display = 'none';
+          };
+          
+          modalSlide.appendChild(modalImg);
+          modalCarouselTrack.appendChild(modalSlide);
+        });
+
+        function updateModalCarousel() {
+          var translateX = -modalCurrentIndex * 100;
+          modalCarouselTrack.style.transform = 'translateX(' + translateX + '%)';
+        }
+
+        function openModal(index) {
+          modalCurrentIndex = index;
+          currentIndex = index;
+          updateModalCarousel();
+          updateCarousel();
+          modalOverlay.classList.add('active');
+          isModalOpen = true;
+          document.body.style.overflow = 'hidden';
+          // Pause autoplay when modal opens
+          clearInterval(autoplayInterval);
+        }
+
+        function closeModal() {
+          modalOverlay.classList.remove('active');
+          isModalOpen = false;
+          document.body.style.overflow = '';
+          // Resume autoplay when modal closes
+          startAutoplay();
+        }
+
+        function modalNextSlide() {
+          modalCurrentIndex++;
+          currentIndex = modalCurrentIndex;
+          if (modalCurrentIndex >= galleryImages.length) {
+            modalCurrentIndex = 0;
+            currentIndex = 0;
+          }
+          updateModalCarousel();
+          updateCarousel();
+        }
+
+        function modalPrevSlide() {
+          modalCurrentIndex--;
+          currentIndex = modalCurrentIndex;
+          if (modalCurrentIndex < 0) {
+            modalCurrentIndex = galleryImages.length - 1;
+            currentIndex = galleryImages.length - 1;
+          }
+          updateModalCarousel();
+          updateCarousel();
+        }
+
+        // Open modal when clicking carousel container
+        carouselContainer.addEventListener('click', function(e) {
+          // Don't open if clicking buttons
+          if (e.target.closest('.carousel-btn') || e.target.closest('.carousel-dot')) {
+            return;
+          }
+          openModal(currentIndex);
+        });
+
+        // Close modal
+        modalCloseBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', function(e) {
+          // Close if clicking the overlay background (not the carousel itself)
+          if (e.target === modalOverlay) {
+            closeModal();
+          }
+        });
+
+        // Modal navigation
+        modalPrevBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          modalPrevSlide();
+        });
+        modalNextBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          modalNextSlide();
+        });
+
+        // Keyboard navigation for modal
+        document.addEventListener('keydown', function(e) {
+          if (isModalOpen) {
+            if (e.key === 'Escape') {
+              closeModal();
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              modalPrevSlide();
+            } else if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              modalNextSlide();
+            }
+          }
+        });
+
+        // Start autoplay
+        startAutoplay();
+      })();
     </script>
   </body>
   </html>
